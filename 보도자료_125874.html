@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지방공무원 인사교류 활성화 및 채용제도 개선 입법예고</title>
+    <!-- Modern Typography from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* CSS resets & premium variables */
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --accent: #6366f1;
+            --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+            --background: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+            --quote-bg: linear-gradient(135deg, #f1f5f9 0%, #f8fafc 100%);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.03);
+            --shadow-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+        }
+
+        /* Dark mode settings */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --background: #0f172a;
+                --card-bg: rgba(30, 41, 59, 0.85);
+                --text-main: #f8fafc;
+                --text-muted: #94a3b8;
+                --border-color: #334155;
+                --quote-bg: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+                --primary-light: #172554;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background-color: var(--background);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            transition: background-color 0.3s ease;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Header design */
+        header {
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 18px;
+            background: var(--accent-gradient);
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 50px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            font-weight: 900;
+            line-height: 1.35;
+            margin-bottom: 18px;
+            background: linear-gradient(135deg, var(--text-main) 40%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            word-break: keep-all;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .meta-item svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Card components */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 36px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-premium);
+            border-color: var(--primary);
+        }
+
+        /* Highlights */
+        .intro-card {
+            border-left: 5px solid var(--primary);
+            font-size: 1.125rem;
+            color: var(--text-main);
+            font-weight: 500;
+            line-height: 1.8;
+            word-break: keep-all;
+        }
+
+        /* Section Headings */
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+
+        h2 svg {
+            width: 28px;
+            height: 28px;
+            color: var(--primary);
+        }
+
+        /* Lists */
+        ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        li {
+            position: relative;
+            padding-left: 32px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        li strong {
+            color: var(--text-main);
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        li::before {
+            content: "";
+            position: absolute;
+            left: 8px;
+            top: 10px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* Minister's Quote Section */
+        blockquote {
+            background: var(--quote-bg);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--accent);
+            border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);
+            padding: 36px;
+            margin: 36px 0;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        blockquote::before {
+            content: "“";
+            position: absolute;
+            top: -15px;
+            left: 24px;
+            font-size: 6rem;
+            color: var(--border-color);
+            font-family: serif;
+            line-height: 1;
+            opacity: 0.35;
+        }
+
+        .quote-content {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+            position: relative;
+            z-index: 1;
+            margin-bottom: 16px;
+            line-height: 1.8;
+            word-break: keep-all;
+        }
+
+        .quote-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--accent);
+            z-index: 1;
+            position: relative;
+        }
+
+        .quote-author span {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+
+        /* Schedule and Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 32px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .info-card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .info-card-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .info-card-text h3 {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .info-card-text p {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Footer styling */
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+        }
+
+        /* Keyframes for animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive details */
+        @media (max-width: 600px) {
+            body {
+                padding: 40px 12px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .card {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 2. 보도자료 제목 / 페이지 상단에 보도자료 H1 제목 표시 -->
+        <header>
+            <div class="badge">보도자료</div>
+            <h1>공무원 인사교류 활성화 및 채용제도 개선 입법예고</h1>
+            <div class="meta-info">
+                <div class="meta-item">
+                    <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    <span>행정안전부 지방인사제도과</span>
+                </div>
+                <div class="meta-item">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <span>2026년 5월 11일</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 도입 요약 -->
+        <div class="card intro-card">
+            행정안전부(장관 윤호중)는 중앙부처·지방정부·민간기업 간 벽을 허무는 '프로젝트 기반 인사교류' 활성화를 위해 교류 참여자에게 파격적인 인사 혜택을 제공하는 내용의 「지방공무원 임용령」·「지방공무원 평정규칙」 개정안을 5월 11일(월)부터 6월 10일(화)까지 입법예고합니다.
+        </div>
+
+        <!-- 3. (1) 인사 인센티브 섹션 -->
+        <!-- 4. 주요 내용 목록 (ul 형태) -->
+        <section id="incentive-section" class="card">
+            <h2>
+                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                인사 인센티브 개선 내용
+            </h2>
+            <ul>
+                <li>
+                    <strong>승진 소요 연수 단축</strong>
+                    핵심 인사교류 직위 또는 민간기업 전담공무원으로 근무 시 해당 교류 기간의 절반을 최대 1년 범위 내에서 승진 소요 연수에서 감면합니다.
+                </li>
+                <li>
+                    <strong>특별승진 기회 부여</strong>
+                    해당 교류 직위에서 1년 이상 근무하며 우수한 성과를 거둔 공무원에게는 특별승진 임용이 가능하도록 인센티브를 부여합니다.
+                </li>
+                <li>
+                    <strong>대우공무원 혜택 확대</strong>
+                    기존에 인사교류자에게만 적용되던 '대우공무원 산정 시 교류 기간 경력 100% 단축' 혜택을 민간기업 전담공무원에게도 동일하게 적용합니다.
+                </li>
+                <li>
+                    <strong>평가 및 성과급 보장</strong>
+                    인사교류자는 일반 공무원과 평정 단위를 분리하여 근무성적평정 시 최소 '우' 등급, 성과급은 최소 'A' 등급을 의무적으로 보장받고 최상위 성과자에게는 특별성과가산금을 지급합니다.
+                </li>
+            </ul>
+        </section>
+
+        <!-- 3. (2) 채용제도 개선 섹션 -->
+        <!-- 4. 주요 내용 목록 (ul 형태) -->
+        <section id="recruitment-section" class="card">
+            <h2>
+                <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>
+                채용제도 개선 내용
+            </h2>
+            <ul>
+                <li>
+                    <strong>8급 공채 한국사 대체</strong>
+                    수험생의 부담 완화 및 채용시험 간의 호환성을 극대화하기 위해 2027년부터 8급 공채 한국사 과목을 '한국사능력검정시험(3급 이상)'으로 대체합니다.
+                </li>
+                <li>
+                    <strong>필요 경력 단축 및 추천 채용 직급 확대</strong>
+                    경력경쟁채용(경채) 시 필요한 분야별 경력을 최대 1년까지 단축하고, 우수 인재 추천채용제 선발 대상 범위를 현행 8급 이하에서 7급까지 확대 적용합니다.
+                </li>
+                <li>
+                    <strong>취약 청년 공직 진출 지원</strong>
+                    9급 공채 저소득층 구분모집 선발 대상에 '자립준비청년'과 '보호기간 연장청년'을 추가하고, 수급 기간 요건 조건을 2년에서 1년으로 완화합니다.
+                </li>
+            </ul>
+        </section>
+
+        <!-- 5. 장관 인용구 / 윤호중 장관 발언을 인용구(<blockquote>)로 표시 -->
+        <blockquote id="minister-quote">
+            <div class="quote-content">
+                "이번 조치는 프로젝트 기반 인사교류를 통해 대규모 국책사업 등에 참여하는 공무원에게 파격적인 인센티브를 부여해 보다 성공적인 사업 추진을 돕기 위한 것"이라며, "앞으로도 공직사회의 개방성을 확대하고 활력을 제고할 수 있도록 지방인사제도를 적극적으로 개선해 나가겠다."
+            </div>
+            <div class="quote-author">
+                윤호중
+                <span>행정안전부 장관</span>
+            </div>
+        </blockquote>
+
+        <!-- 추가 세부 정보 카드 -->
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-card-icon">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <div class="info-card-text">
+                    <h3>입법예고 기간</h3>
+                    <p>2026. 05. 11 (월) ~ 06. 10 (화)</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-card-icon">
+                    <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </div>
+                <div class="info-card-text">
+                    <h3>문의 및 의견 제출</h3>
+                    <p>행안부 지방인사제도과 (044-205-3347)</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Ministry of the Interior and Safety. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
